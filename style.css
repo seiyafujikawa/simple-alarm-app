@@ -1,0 +1,172 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #a8b2d8;
+  letter-spacing: 0.1em;
+}
+
+.clock {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ccd6f6;
+  margin-bottom: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.alarm-setup label {
+  font-size: 0.9rem;
+  color: #a8b2d8;
+}
+
+.alarm-setup input[type="time"] {
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #3a3a6e;
+  border-radius: 8px;
+  background: #16213e;
+  color: #ccd6f6;
+  text-align: center;
+  width: 180px;
+  cursor: pointer;
+}
+
+.alarm-setup input[type="time"]:focus {
+  outline: none;
+  border-color: #64ffda;
+}
+
+.btn {
+  padding: 0.6rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  width: 140px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: #64ffda;
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: #3a3a6e;
+  color: #ccd6f6;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.alarm-status {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #64ffda;
+  min-height: 1.4em;
+}
+
+/* Ringing overlay */
+.ringing-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.ringing-overlay[hidden] {
+  display: none;
+}
+
+.ringing-box {
+  background: #16213e;
+  border: 2px solid #64ffda;
+  border-radius: 16px;
+  padding: 3rem 4rem;
+  text-align: center;
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+.bell {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: ring 0.5s ease-in-out infinite alternate;
+}
+
+.ringing-box p {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #64ffda;
+  margin-bottom: 1.5rem;
+}
+
+.btn-stop {
+  background: #ff6b6b;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: 160px;
+}
+
+.btn-stop:hover {
+  opacity: 0.85;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 10px #64ffda44; }
+  to   { box-shadow: 0 0 30px #64ffdaaa; }
+}
+
+@keyframes ring {
+  from { transform: rotate(-15deg); }
+  to   { transform: rotate(15deg); }
+}
