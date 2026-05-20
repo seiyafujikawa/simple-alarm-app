@@ -1,0 +1,299 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #a78bfa;
+}
+
+h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+/* ── デジタル時計 ── */
+.clock {
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: #f0f0ff;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+/* ── アラーム追加フォーム ── */
+.set-alarm {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+input[type="time"],
+input[type="text"] {
+  background: #0f0f1a;
+  border: 1px solid #3a3a5a;
+  border-radius: 8px;
+  color: #e0e0f0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="time"] {
+  flex: 0 0 auto;
+  min-width: 120px;
+  color-scheme: dark;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+input:focus {
+  border-color: #7c3aed;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#add-btn {
+  background: #7c3aed;
+  color: #fff;
+  padding: 0.5rem 1.1rem;
+  white-space: nowrap;
+}
+
+#add-btn:hover {
+  background: #6d28d9;
+}
+
+/* ── アラームリスト ── */
+.alarm-list {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+#alarms {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  transition: opacity 0.2s;
+}
+
+.alarm-item.off {
+  opacity: 0.45;
+}
+
+.alarm-toggle {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  background: #3a3a5a;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+
+.alarm-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.25s;
+}
+
+.alarm-toggle:checked {
+  background: #7c3aed;
+}
+
+.alarm-toggle:checked::after {
+  left: 18px;
+}
+
+.alarm-time-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+}
+
+.alarm-label-text {
+  flex: 1;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.1rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.empty-msg {
+  color: #4b5563;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+/* ── 発火モーダル ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadein 0.3s ease;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: #1a1a2e;
+  border: 1px solid #4c1d95;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.modal-icon {
+  font-size: 3rem;
+  animation: ring 0.6s ease infinite alternate;
+}
+
+@keyframes ring {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(10deg); }
+}
+
+#modal-time {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0.25rem;
+}
+
+#modal-label {
+  color: #9ca3af;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  min-height: 1.2em;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.snooze-btn {
+  background: #374151;
+  color: #e0e0f0;
+  padding: 0.6rem 1.2rem;
+}
+
+.snooze-btn:hover {
+  background: #4b5563;
+}
+
+.dismiss-btn {
+  background: #7c3aed;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+}
+
+.dismiss-btn:hover {
+  background: #6d28d9;
+}
